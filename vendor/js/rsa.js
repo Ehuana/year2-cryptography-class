@@ -37,7 +37,7 @@ function encrypt() {
     }
 
     const encryptedMessage = encryptMessage(message, e, n);
-    document.getElementById('output-text').textContent = encryptedMessage;
+    document.getElementById('output-text').value = encryptedMessage;
 }
 
 // Function to encrypt the message
@@ -71,7 +71,7 @@ function decrypt() {
         decryptedMessage += firstChar + secondChar;
     }
 
-    document.getElementById('output-text').textContent = decryptedMessage.trim();
+    document.getElementById('output-text').value = decryptedMessage.trim();
 }
 
 // Function to get RSA parameters from input fields
@@ -107,5 +107,5 @@ function modInverse(e, phi) {
 // Function to reset the input and output fields
 function reset() {
     document.getElementById('input-text').value = '';
-    document.getElementById('output-text').textContent = '';
+    document.getElementById('output-text').value = '';
 }

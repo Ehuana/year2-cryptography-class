@@ -2,215 +2,189 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caesar</title>
-    <link rel="stylesheet" href="../vendor/css/style.css">
-    <link rel="stylesheet" href="../vendor/css/bootstrap.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caesar Cipher | Group 7 Crypto Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../vendor/css/style.css">
 </head>
 
-<body>
-    <header class="header">
-        <div class="container-fluid color">
-            <div class="row">
-                <nav class="navbar navbar-expand-lg">
-                    <div class="container">
-                        <a class="navbar-brand color-1 active" href="../index.html">
-                            Group 7
-                        </a>
-                        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
-                            aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-                        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                            <div class="navbar-nav">
-                                <a class="nav-link color-1" aria-current="page" href="../index.html">Home</a>
-                                <a class="nav-link color-1 active" href="Caesar.html">Shift Caesar</a>
-                                <a class="nav-link color-1" href="RSA.html">RSA</a>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-            </div>
+<body class="antialiased">
+  <div class="noise"></div>
+
+  <header class="sticky top-0 z-50 border-b border-slate-950/5 bg-white/70 backdrop-blur-2xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <a href="../index.html" class="flex items-center gap-3">
+        <span class="grid h-10 w-10 place-items-center rounded-2xl bg-slate-950 text-sm font-black text-white shadow-lg shadow-slate-950/20">G7</span>
+        <span class="text-sm font-bold uppercase tracking-[0.28em] text-slate-950">Crypto Lab</span>
+      </a>
+      <div class="hidden items-center gap-1 rounded-full border border-slate-950/10 bg-white/100 p-1 shadow-sm md:flex">
+        <a href="../index.html" class="rounded-full px-5 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950">Home</a>
+        <a href="caesar.html" class="rounded-full bg-slate-950 px-5 py-2 text-sm font-semibold text-white">Caesar</a>
+        <a href="rsa.html" class="rounded-full px-5 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-950">RSA</a>
+      </div>
+      <a href="#lab" class="rounded-full border border-slate-950 bg-slate-950 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-slate-950/20 transition hover:-translate-y-0.5 hover:bg-slate-800">Try Tool</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24 lg:pt-16">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[.95fr_1.05fr]">
+        <div class="animate-rise">
+          <p class="mb-6 inline-flex rounded-full border border-teal-500/20 bg-teal-50 px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-teal-700">Classical Cipher</p>
+          <h1 class="max-w-3xl text-5xl font-black leading-[0.94] tracking-normal text-slate-950 sm:text-6xl lg:text-7xl">Caesar Cipher, made visual.</h1>
+          <p class="mt-7 max-w-2xl text-lg leading-8 text-slate-600">Shift letters through the alphabet, watch patterns appear, and understand how one of history's simplest encryption systems works.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#lab" class="rounded-full bg-slate-950 px-7 py-4 text-sm font-bold text-white shadow-xl shadow-slate-950/20 transition hover:-translate-y-0.5 hover:bg-slate-800">Start Encrypting</a>
+            <a href="#history" class="rounded-full border border-slate-950/10 bg-white/100 px-7 py-4 text-sm font-bold text-slate-950 shadow-sm backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white">Learn First</a>
+          </div>
         </div>
-    </header>
 
-    <main>
-        <div class="container-fluid h-100 p-0">
-            <div class="hero-banner text-align-center align-content-center">
-                <figure class="text-center">
-                    <blockquote class="blockquote text-light">
-                        <h1 style="font-size: 50px;">CAESAR CIPHER METHOD</h1>
-                    </blockquote>
-                    <figcaption class="blockquote-footer text-light">
-                        Named after <cite title="Source Title">Julius Caesar</cite> himself
-                    </figcaption>
-                </figure>
+        <div class="liquid-glass animate-float rounded-[2rem] p-4 sm:p-5">
+          <div class="glass-content overflow-hidden rounded-[1.5rem] bg-white/70">
+            <img src="../vendor/img/caesar-1.jpeg" alt="Caesar cipher artwork" class="h-[24rem] w-full object-cover sm:h-[32rem]">
+            <div class="grid grid-cols-3 gap-px bg-slate-950/10">
+              <div class="bg-white/90 p-5">
+                <p class="text-xs font-bold uppercase text-slate-400">Shift</p>
+                <p class="mt-2 text-2xl font-black text-slate-950">+3</p>
+              </div>
+              <div class="bg-white/90 p-5">
+                <p class="text-xs font-bold uppercase text-slate-400">A becomes</p>
+                <p class="mt-2 text-2xl font-black text-teal-600">D</p>
+              </div>
+              <div class="bg-white/90 p-5">
+                <p class="text-xs font-bold uppercase text-slate-400">Mode</p>
+                <p class="mt-2 text-2xl font-black text-slate-950">Fast</p>
+              </div>
             </div>
-
-            <div class="container mt-4 h-100 text-align-center">
-                <h1>What is Caesar Cipher?</h1>
-                <p class="fs-6"><strong>The Caesar Cipher</strong> is one of the simplest and most well-known encryption
-                    techniques.
-                    Named after <strong>Julius Caesar</strong>, who reportedly used it to communicate with his
-                    officials,
-                    this cipher involves shifting each letter in the plaintext a fixed number of places down or up the
-                    alphabet.
-                    It is a type of substitution cipher where each letter is replaced by another letter a fixed number
-                    of positions down the alphabet.
-                </p>
-            </div>
-            <div class="container mt-5 h-100 text-align-center">
-                <h1>Origin and History</h1>
-                <p class="fs-6">The Caesar Cipher dates back to Roman times* and is named after Julius Caesar,
-                    who used this encryption method to protect his military communications.
-                    By shifting the letters in his messages by a predetermined number, Caesar ensured that even if the
-                    message was intercepted,
-                    it would not be immediately understandable to his enemies.
-                    Throughout history, this method has been used for simple encryption and remains a fundamental
-                    example of classical cryptography.
-                </p>
-                <div class="row mt-3 justify-content-between g-4 mx-auto">
-                    <div class="card p-0" style="width: 24rem; height: 17rem;">
-                        <img src="../vendor/img/roman-1.png" class="card-img-top" alt="..." style="height: 210px;">
-                        <div class="card-body">
-                            <p class="card-text">*Roman Empire (27 BC - AD 1453)</p>
-                        </div>
-                    </div>
-                    <div class="card p-0" style="width: 24rem; height: 17rem;">
-                        <img src="../vendor/img/caesar-2.jpeg" class="card-img-top" alt="..." style="height: 210px;">
-                        <div class="card-body">
-                            <p class="card-text">Julius Caesar at war</p>
-                        </div>
-                    </div>
-                    <div class="card p-0" style="width: 24rem;">
-                        <img src="../vendor/img/caesar-3.jpeg" class="card-img-top" alt="..." style="height: 210px;">
-                        <div class="card-body">
-                            <p class="card-text">Caesar cipher code wheel</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container mt-4 h-100 text-align-center">
-                <h1>Interactive Section</h1>
-                <p class="fs-6">The Caesar Cipher works by shifting each letter in the plaintext a certain number of
-                    places in the alphabet.
-                    For example, with a shift of 3, 'A' becomes 'D', 'B' becomes 'E', and so on.
-                    After 'Z', the cipher wraps around to the beginning of the alphabet. <br>
-                    Use the tool below to encrypt or decrypt your own messages by selecting a shift value and entering
-                    your text:
-                </p>
-                <div class="row justify-content-between">
-                    <div class="col-6">
-                        <div class="form-group mt-2">
-                            <h2>Original Message</h2>
-                            <textarea class="form-control mt-2" id="input-text" placeholder="Enter your text here..."
-                                rows="3"></textarea>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="form-group mt-2">
-                            <h2>Converted Message</h2>
-                            <textarea class="form-control mt-2" id="output-text"
-                                placeholder="Encrypted or Decrypted message will appear here..." rows="3"
-                                readonly></textarea>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 mt-2">
-                    <label for="key">Encryption Key</label>
-                    <input type="number" id="key" min="1" max="25" value="3"><br>
-                    <button type="button" class="btn btn-success mt-2" onclick="encrypt()">Encrypt</button>
-                    <button type="button" class="btn btn-danger mt-2" onclick="decrypt()">Decrypt</button>
-                    <button type="button" class="btn btn-secondary mt-2" onclick="reset()">Reset</button>
-                </div>
-            </div>
-
-            <div class="container mt-5 mb-4 h-100 text-align-center">
-                <h1>Fun Facts or Trivia</h1>
-                <p class="fs-6">Did You Know?</p>
-                <div class="row mt-3 justify-content-between g-4 mx-auto">
-                    <div class="card p-0" style="width: 24rem;">
-                        <img src="../vendor/img/caesar-4.jpeg" class="card-img-top" alt="..." style="height: 210px;">
-                        <div class="card-body">
-                            <p class="card-text">The Caesar Cipher is a type of substitution cipher, one of the oldest
-                                known encryption techniques.</p>
-                        </div>
-                    </div>
-                    <div class="card p-0" style="width: 24rem;">
-                        <img src="../vendor/img/caesar-5.jpeg" class="card-img-top" alt="..." style="height: 210px;">
-                        <div class="card-body">
-                            <p class="card-text">Julius Caesar used a shift of 3 in his messages that he has sent over
-                                the war period and such.</p>
-                        </div>
-                    </div>
-                    <div class="card p-0" style="width: 24rem;">
-                        <img src="../vendor/img/Banner-1.jpg" class="card-img-top" alt="..." style="height: 210px;">
-                        <div class="card-body">
-                            <p class="card-text">Despite its simplicity, the Caesar Cipher laid the groundwork for more
-                                complex encryption methods used today.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-    </main>
+      </div>
+    </section>
 
-    <footer class="container-fluid py-5" style="background-color: rgba(245,245,247,255);">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 col-md">
-                    Group 7
-                    <small class="d-block mb-3 mt-2 text-muted">&copy; 2024-2124</small>
-                </div>
-                <div class="col-6 col-md">
-                    <h5>Menu</h5>
-                    <ul class="list-unstyled text-small">
-                        <li><a class="nav-link text-muted ft-hover transition" href="../index.html">Home</a></li>
-                        <li><a class="nav-link text-muted ft-hover transition" href="Caesar.html">Caesar Cipher</a></li>
-                        <li><a class="nav-link text-muted ft-hover transition" href="RSA.html">RSA</a></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md">
-                    <h5>Resources</h5>
-                    <ul class="list-unstyled text-small">
-                        <li><a class="nav-link text-muted ft-hover transition"
-                                href="https://youtu.be/z6lmET3Vr3U?feature=shared">Resource #1</a></li>
-                        <li><a class="nav-link text-muted ft-hover transition"
-                                href="https://www.youtube.com/watch?v=8S2FWDmpRcA">Resource #2</a></li>
-                        <li><a class="nav-link text-muted ft-hover transition" href="https://www.wikipedia.org/">Another
-                                resource</a></li>
-                        <li><a class="nav-link text-muted ft-hover transition" href="https://www.google.com/">Final
-                                resource</a></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md">
-                    <h5>Built by</h5>
-                    <ul class="list-unstyled text-small">
-                        <li><a class="text-muted text-decoration-none" href="#">Group 7</a></li>
-                        <li><a class="text-muted text-decoration-none" href="#">using HTML + Bootstrap + JS</a></li>
-                        <li><a class="text-muted text-decoration-none" href="#">within just 1 week.</a></li>
-                        <li><a class="text-muted text-decoration-none" href="#">Pretty cool huh?</a></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-md">
-                    <h5>About</h5>
-                    <ul class="list-unstyled text-small">
-                        <li><a class="nav-link text-muted ft-hover transition"
-                                href="https://maps.app.goo.gl/S5ZHKQn5aa9r1YXP6">Location</a></li>
-                        <li><a class="nav-link text-muted ft-hover transition" href="Privacy.html">Privacy</a></li>
-                        <li><a class="nav-link text-muted ft-hover transition" href="Terms.html">Terms</a></li>
-                    </ul>
-                </div>
-            </div>
+    <section id="history" class="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-5 lg:grid-cols-3">
+          <article class="rounded-[1.5rem] border border-slate-950/10 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-glass">
+            <p class="text-sm font-black uppercase tracking-[0.22em] text-teal-600">What it is</p>
+            <h2 class="mt-4 text-2xl font-black text-slate-950">A letter-shift cipher</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Each letter is replaced by another letter a fixed number of positions away. With shift 3, A becomes D, B becomes E, and Z wraps around to C.</p>
+          </article>
+          <article class="rounded-[1.5rem] border border-slate-950/10 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-glass">
+            <p class="text-sm font-black uppercase tracking-[0.22em] text-blue-600">Why it matters</p>
+            <h2 class="mt-4 text-2xl font-black text-slate-950">A foundation concept</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">It is easy to break today, but it teaches substitution, keys, wraparound, and the idea that hidden messages follow repeatable rules.</p>
+          </article>
+          <article class="rounded-[1.5rem] border border-slate-950/10 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-glass">
+            <p class="text-sm font-black uppercase tracking-[0.22em] text-slate-600">Quick rule</p>
+            <h2 class="mt-4 text-2xl font-black text-slate-950">Encrypt forward, decrypt back</h2>
+            <p class="mt-4 text-sm leading-7 text-slate-600">Encryption moves letters forward by the key. Decryption moves them backward by the same key to reveal the original message.</p>
+          </article>
         </div>
-    </footer>
 
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <figure class="group overflow-hidden rounded-[1.5rem] bg-white shadow-sm">
+            <img src="../vendor/img/roman-1.png" alt="Roman Empire map" class="h-64 w-full object-cover transition duration-500 group-hover:scale-105">
+            <figcaption class="p-5 text-sm font-semibold text-slate-600">Roman roots and military messages.</figcaption>
+          </figure>
+          <figure class="group overflow-hidden rounded-[1.5rem] bg-white shadow-sm">
+            <img src="../vendor/img/caesar-2.jpeg" alt="Julius Caesar at war" class="h-64 w-full object-cover transition duration-500 group-hover:scale-105">
+            <figcaption class="p-5 text-sm font-semibold text-slate-600">A practical cipher for ancient communication.</figcaption>
+          </figure>
+          <figure class="group overflow-hidden rounded-[1.5rem] bg-white shadow-sm">
+            <img src="../vendor/img/caesar-3.jpeg" alt="Caesar cipher wheel" class="h-64 w-full object-cover transition duration-500 group-hover:scale-105">
+            <figcaption class="p-5 text-sm font-semibold text-slate-600">Cipher wheels make the shift easy to see.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-    <script src="../vendor/js/caesar.js"></script>
-    <script src="../vendor/js/bootstrap.bundle.js"></script>
+    <section id="lab" class="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[.85fr_1.15fr] lg:items-start">
+        <div>
+          <p class="text-sm font-black uppercase tracking-[0.24em] text-teal-600">Interactive Lab</p>
+          <h2 class="mt-4 text-4xl font-black tracking-normal text-slate-950 sm:text-5xl">Turn plain text into a coded message.</h2>
+          <p class="mt-5 text-base leading-8 text-slate-600">Type a message, choose a key from 1 to 25, and switch between encryption and decryption. Spaces and symbols stay untouched, so sentences remain readable.</p>
+          <div class="mt-8 rounded-[1.5rem] border border-slate-950/10 bg-white p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xl font-black text-slate-950">ABC</span>
+              <span class="h-px flex-1 bg-slate-200 mx-4"></span>
+              <span class="font-mono text-xl font-black text-teal-600">DEF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-[2rem] p-4 sm:p-5">
+          <div class="glass-content rounded-[1.5rem] bg-white/75 p-5 sm:p-7">
+            <div class="grid gap-5 md:grid-cols-2">
+              <label class="block">
+                <span class="text-sm font-black text-slate-950">Original Message</span>
+                <textarea id="input-text" rows="7" placeholder="Enter your text here..." class="mt-3 w-full resize-none rounded-2xl border border-slate-950/10 bg-white px-4 py-4 text-base text-slate-950 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10"></textarea>
+              </label>
+              <label class="block">
+                <span class="text-sm font-black text-slate-950">Converted Message</span>
+                <textarea id="output-text" rows="7" placeholder="Encrypted or decrypted message will appear here..." readonly class="mt-3 w-full resize-none rounded-2xl border border-slate-950/10 bg-slate-950 px-4 py-4 font-mono text-base text-white outline-none"></textarea>
+              </label>
+            </div>
+
+            <div class="mt-5 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
+              <label class="block">
+                <span class="text-sm font-black text-slate-950">Encryption Key</span>
+                <input type="number" id="key" min="1" max="25" value="3" class="mt-3 w-full rounded-2xl border border-slate-950/10 bg-white px-4 py-4 text-base font-black text-slate-950 outline-none transition focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10">
+              </label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="encrypt()" class="rounded-2xl bg-slate-950 px-4 py-4 text-sm font-black text-white shadow-lg shadow-slate-950/20 transition hover:-translate-y-0.5 hover:bg-slate-800">Encrypt</button>
+                <button type="button" onclick="decrypt()" class="rounded-2xl bg-teal-500 px-4 py-4 text-sm font-black text-white shadow-lg shadow-teal-500/20 transition hover:-translate-y-0.5 hover:bg-teal-600">Decrypt</button>
+                <button type="button" onclick="reset()" class="rounded-2xl border border-slate-950/10 bg-white px-4 py-4 text-sm font-black text-slate-950 transition hover:-translate-y-0.5 hover:bg-slate-50">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="shine rounded-[2rem] bg-slate-950 p-8 text-white shadow-glow sm:p-10">
+          <div class="relative z-10 grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+            <div>
+              <p class="text-sm font-black uppercase tracking-[0.24em] text-teal-200">Fun facts</p>
+              <h2 class="mt-4 text-3xl font-black sm:text-4xl">Simple rule, big legacy.</h2>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl bg-white/10 p-5 backdrop-blur">
+                <p class="text-sm leading-6 text-white/80">A Caesar cipher is one of the oldest known substitution techniques.</p>
+              </div>
+              <div class="rounded-2xl bg-white/10 p-5 backdrop-blur">
+                <p class="text-sm leading-6 text-white/80">Caesar is often described with a shift of 3.</p>
+              </div>
+              <div class="rounded-2xl bg-white/10 p-5 backdrop-blur">
+                <p class="text-sm leading-6 text-white/80">Modern cryptography still builds on the idea of controlled transformation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-950/10 bg-white px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-center md:justify-between">
+      <div>
+        <a href="../index.html" class="text-lg font-black text-slate-950">Group 7 Crypto Lab</a>
+        <p class="mt-2 text-sm text-slate-500">ITE-A2 cryptography project.</p>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-slate-600">
+        <a class="transition hover:text-slate-950" href="../index.html">Home</a>
+        <a class="transition hover:text-slate-950" href="caesar.html">Caesar Cipher</a>
+        <a class="transition hover:text-slate-950" href="rsa.html">RSA</a>
+        <a class="transition hover:text-slate-950" href="privacy.html">Privacy</a>
+        <a class="transition hover:text-slate-950" href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../vendor/js/caesar.js"></script>
 </body>
 
 </html>

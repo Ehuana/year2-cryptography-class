@@ -42,5 +42,5 @@ function decrypt(){
 
 function reset() {
     document.getElementById('input-text').value = '';
-    document.getElementById('output-text').textContent = '';
+    document.getElementById('output-text').value = '';
 }
