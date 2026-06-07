@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+body {
+    font-family: Poppins !important;
+}
+
+.color {
+    background-color: rgba(0, 0, 0, .85);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+}
+
+.color-1{
+    color: #999999!important;
+    transition: 0.2s ease-in-out;
+}
+
+.color-1:hover{
+    color: white!important;
+    transition: 0.2s ease-in-out;
+}
+
+.product-device {
+    position: absolute;
+    right: 10%;
+    bottom: -30%;
+    width: 300px;
+    height: 540px;
+    background-color: #333;
+    border-radius: 21px;
+    -webkit-transform: rotate(30deg);
+    transform: rotate(30deg);
+}
+
+.product-device::before {
+    position: absolute;
+    top: 10%;
+    right: 10px;
+    bottom: 10%;
+    left: 10px;
+    content: "";
+    background-color: rgba(255, 255, 255, .1);
+    border-radius: 5px;
+}
+
+.product-device-2 {
+    top: -25%;
+    right: auto;
+    bottom: 0;
+    left: 5%;
+    background-color: #e5e5e5;
+}
+
+.active{
+    color: white !important;
+}
+
+.text-align-center{
+    text-align: center;
+}
+
+.hero-banner{
+    width: 100%;
+    height: 50vh;
+    background-color: red;
+    background-image: url(../img/caesar-1.jpeg);
+    background-size:cover;
+    background-position: center center;
+    overflow: hidden;
+}
+
+.hero-banner-2{
+    width: 100%;
+    height: 50vh;
+    background-color: red;
+    background-image: url(../img/MA.jpg);
+    background-size:cover;
+    background-position: center center;
+    overflow: hidden;
+}
+
+.ft-hover:hover{
+    color: blue!important;
+}
+
+.transition{
+    transition: 0.2s ease-in-out;
+}

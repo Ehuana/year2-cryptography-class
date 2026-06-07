@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar</title>
+    <link rel="stylesheet" href="../vendor/css/style.css">
+    <link rel="stylesheet" href="../vendor/css/bootstrap.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container-fluid color">
+            <div class="row">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container">
+                        <a class="navbar-brand color-1 active" href="../index.html">
+                            Group 7
+                        </a>
+                        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                            <div class="navbar-nav">
+                                <a class="nav-link color-1" aria-current="page" href="../index.html">Home</a>
+                                <a class="nav-link color-1 active" href="Caesar.html">Shift Caesar</a>
+                                <a class="nav-link color-1" href="RSA.html">RSA</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container-fluid h-100 p-0">
+            <div class="hero-banner text-align-center align-content-center">
+                <figure class="text-center">
+                    <blockquote class="blockquote text-light">
+                        <h1 style="font-size: 50px;">CAESAR CIPHER METHOD</h1>
+                    </blockquote>
+                    <figcaption class="blockquote-footer text-light">
+                        Named after <cite title="Source Title">Julius Caesar</cite> himself
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="container mt-4 h-100 text-align-center">
+                <h1>What is Caesar Cipher?</h1>
+                <p class="fs-6"><strong>The Caesar Cipher</strong> is one of the simplest and most well-known encryption
+                    techniques.
+                    Named after <strong>Julius Caesar</strong>, who reportedly used it to communicate with his
+                    officials,
+                    this cipher involves shifting each letter in the plaintext a fixed number of places down or up the
+                    alphabet.
+                    It is a type of substitution cipher where each letter is replaced by another letter a fixed number
+                    of positions down the alphabet.
+                </p>
+            </div>
+            <div class="container mt-5 h-100 text-align-center">
+                <h1>Origin and History</h1>
+                <p class="fs-6">The Caesar Cipher dates back to Roman times* and is named after Julius Caesar,
+                    who used this encryption method to protect his military communications.
+                    By shifting the letters in his messages by a predetermined number, Caesar ensured that even if the
+                    message was intercepted,
+                    it would not be immediately understandable to his enemies.
+                    Throughout history, this method has been used for simple encryption and remains a fundamental
+                    example of classical cryptography.
+                </p>
+                <div class="row mt-3 justify-content-between g-4 mx-auto">
+                    <div class="card p-0" style="width: 24rem; height: 17rem;">
+                        <img src="../vendor/img/roman-1.png" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">*Roman Empire (27 BC - AD 1453)</p>
+                        </div>
+                    </div>
+                    <div class="card p-0" style="width: 24rem; height: 17rem;">
+                        <img src="../vendor/img/caesar-2.jpeg" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">Julius Caesar at war</p>
+                        </div>
+                    </div>
+                    <div class="card p-0" style="width: 24rem;">
+                        <img src="../vendor/img/caesar-3.jpeg" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">Caesar cipher code wheel</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mt-4 h-100 text-align-center">
+                <h1>Interactive Section</h1>
+                <p class="fs-6">The Caesar Cipher works by shifting each letter in the plaintext a certain number of
+                    places in the alphabet.
+                    For example, with a shift of 3, 'A' becomes 'D', 'B' becomes 'E', and so on.
+                    After 'Z', the cipher wraps around to the beginning of the alphabet. <br>
+                    Use the tool below to encrypt or decrypt your own messages by selecting a shift value and entering
+                    your text:
+                </p>
+                <div class="row justify-content-between">
+                    <div class="col-6">
+                        <div class="form-group mt-2">
+                            <h2>Original Message</h2>
+                            <textarea class="form-control mt-2" id="input-text" placeholder="Enter your text here..."
+                                rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group mt-2">
+                            <h2>Converted Message</h2>
+                            <textarea class="form-control mt-2" id="output-text"
+                                placeholder="Encrypted or Decrypted message will appear here..." rows="3"
+                                readonly></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mt-2">
+                    <label for="key">Encryption Key</label>
+                    <input type="number" id="key" min="1" max="25" value="3"><br>
+                    <button type="button" class="btn btn-success mt-2" onclick="encrypt()">Encrypt</button>
+                    <button type="button" class="btn btn-danger mt-2" onclick="decrypt()">Decrypt</button>
+                    <button type="button" class="btn btn-secondary mt-2" onclick="reset()">Reset</button>
+                </div>
+            </div>
+
+            <div class="container mt-5 mb-4 h-100 text-align-center">
+                <h1>Fun Facts or Trivia</h1>
+                <p class="fs-6">Did You Know?</p>
+                <div class="row mt-3 justify-content-between g-4 mx-auto">
+                    <div class="card p-0" style="width: 24rem;">
+                        <img src="../vendor/img/caesar-4.jpeg" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">The Caesar Cipher is a type of substitution cipher, one of the oldest
+                                known encryption techniques.</p>
+                        </div>
+                    </div>
+                    <div class="card p-0" style="width: 24rem;">
+                        <img src="../vendor/img/caesar-5.jpeg" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">Julius Caesar used a shift of 3 in his messages that he has sent over
+                                the war period and such.</p>
+                        </div>
+                    </div>
+                    <div class="card p-0" style="width: 24rem;">
+                        <img src="../vendor/img/Banner-1.jpg" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">Despite its simplicity, the Caesar Cipher laid the groundwork for more
+                                complex encryption methods used today.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container-fluid py-5" style="background-color: rgba(245,245,247,255);">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md">
+                    Group 7
+                    <small class="d-block mb-3 mt-2 text-muted">&copy; 2024-2124</small>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>Menu</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="nav-link text-muted ft-hover transition" href="../index.html">Home</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="Caesar.html">Caesar Cipher</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="RSA.html">RSA</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>Resources</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="nav-link text-muted ft-hover transition"
+                                href="https://youtu.be/z6lmET3Vr3U?feature=shared">Resource #1</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition"
+                                href="https://www.youtube.com/watch?v=8S2FWDmpRcA">Resource #2</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="https://www.wikipedia.org/">Another
+                                resource</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="https://www.google.com/">Final
+                                resource</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>Built by</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="text-muted text-decoration-none" href="#">Group 7</a></li>
+                        <li><a class="text-muted text-decoration-none" href="#">using HTML + Bootstrap + JS</a></li>
+                        <li><a class="text-muted text-decoration-none" href="#">within just 1 week.</a></li>
+                        <li><a class="text-muted text-decoration-none" href="#">Pretty cool huh?</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>About</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="nav-link text-muted ft-hover transition"
+                                href="https://maps.app.goo.gl/S5ZHKQn5aa9r1YXP6">Location</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="Privacy.html">Privacy</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="Terms.html">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="../vendor/js/caesar.js"></script>
+    <script src="../vendor/js/bootstrap.bundle.js"></script>
+</body>
+
+</html>

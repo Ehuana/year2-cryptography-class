@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSA</title>
+    <link rel="stylesheet" href="../vendor/css/style.css">
+    <link rel="stylesheet" href="../vendor/css/bootstrap.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container-fluid color">
+            <div class="row">
+                <nav class="navbar navbar-expand-lg">
+                    <div class="container">
+                        <a class="navbar-brand color-1 active" href="../index.html">
+                            Group 7
+                        </a>
+                        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                            <div class="navbar-nav">
+                                <a class="nav-link color-1" aria-current="page" href="../index.html">Home</a>
+                                <a class="nav-link color-1" href="Caesar.html">Shift Caesar</a>
+                                <a class="nav-link color-1 active" href="RSA.html">RSA</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container-fluid h-100 p-0">
+            <div class="hero-banner-2 text-align-center align-content-center">
+                <figure class="text-center">
+                    <blockquote class="blockquote text-light">
+                        <h1 style="font-size: 50px;">RSA ALGORITHM</h1>
+                    </blockquote>
+                    <figcaption class="blockquote-footer text-light">
+                        a <cite title="Source Title">public-key</cite> cryptosystem
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="container mt-4 h-100 text-align-center">
+                <h1>What is the RSA Algorithm?</h1>
+                <p class="fs-6"><strong>The RSA Algorithm</strong> is a widely-used public-key cryptosystem that enables
+                    secure data transmission.
+                    Named after its inventors Ron <strong>R</strong>ivest, Adi <strong>S</strong>hamir, and Leonard
+                    <strong>A</strong>dleman,
+                    RSA is based on the mathematical properties of large prime numbers.
+                    Unlike symmetric-key cryptography,
+                    RSA uses a pair of keys—a public key for encryption and a private key for decryption—making it a
+                    foundational technique in modern secure communications.
+                </p>
+            </div>
+            <div class="container mt-5 h-100 text-align-center">
+                <h1>Origin and History</h1>
+                <p class="fs-6">Developed in <strong>1977</strong> by Ron <strong>R</strong>ivest, Adi
+                    <strong>S</strong>hamir, and Leonard <strong>A</strong>dleman at the Massachusetts Institute of
+                    Technology (MIT),
+                    the RSA Algorithm was one of the first public-key cryptosystems and remains one of the most
+                    influential.
+                    Its invention was pivotal in the advancement of cryptographic research and the development of secure
+                    internet communications.
+                    RSA's ability to facilitate secure key exchange without the need for a shared secret key transformed
+                    the field of cryptography.
+                </p>
+                <div class="row mt-3 justify-content-between g-4 mx-auto">
+                    <div class="card p-0" style="width: 24rem; height: 17rem;">
+                        <img src="../vendor/img/MIT.jpg" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">Massachusetts Institute of Technology</p>
+                        </div>
+                    </div>
+                    <div class="card p-0" style="width: 24rem; height: 17rem;">
+                        <img src="../vendor/img/RSA-1.jpg" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">RSA founders</p>
+                        </div>
+                    </div>
+                    <div class="card p-0" style="width: 24rem;">
+                        <img src="../vendor/img/RSA-2.png" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">How it works</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mt-5 h-100 text-align-center">
+                <h1>How It Works</h1>
+                <p class="fs-6">The RSA Algorithm relies on the difficulty of factoring large integers, which underpins
+                    its security. Here's a simplified step-by-step explanation:
+                </p>
+                <ul class="list-unstyled" style="text-align: left;">
+                    <li><strong>1. Key Generation</strong>:
+                        <ul>
+                            <li>Select two large prime numbers, 𝑝 and 𝑞.</li>
+                            <li>Compute 𝑛 = 𝑝𝑞, where 𝑛 is used as the modulus for both the public and private keys.
+                            </li>
+                            <li>Calculate the totient function 𝜙(𝑛) = (𝑝 − 1)(𝑞 − 1).</li>
+                            <li>Choose an integer 𝑒 such that 1 < 𝑒 < 𝜙 (𝑛) and 𝑒 is co-prime with 𝜙(𝑛).</li>
+                            <li>Determine 𝑑 such that 𝑒𝑑 ≡ 1(mod 𝜙(𝑛)).</li>
+                        </ul>
+                    </li>
+                    <li><strong>2. Public and Private Keys</strong>:
+                        <ul>
+                            <li>The public key is (𝑒,𝑛).</li>
+                            <li>The private key is (𝑑,𝑛).</li>
+                        </ul>
+                    </li>
+                    <li><strong>3. Encryption</strong>:
+                        <ul>
+                            <li>To encrypt a message 𝑀, convert 𝑀 to an integer 𝑚 such that 0 ≤ 𝑚 < 𝑛.</li>
+                            <li>Compute the ciphertext 𝑐 using 𝑐 ≡ 𝑚ᵉ(mod 𝑛)</li>
+                        </ul>
+                    </li>
+                    <li><strong>4. Decryption</strong>:
+                        <ul>
+                            <li>To decrypt the ciphertext 𝑐, compute 𝑚 ≡ 𝑐ᵈ(mod 𝑛).</li>
+                            <li>Convert 𝑚 back to the original message 𝑀.</li>
+                        </ul>
+                    </li>
+                    <li><strong>5. Note</strong>:
+                        <ul>
+                            <li>Note that the four digit codes coming from two letters cannot be larger than 2525 and 2525 < 2537, so we can encrypt any two letter pair at once. Since a three letter set can generate a code of 252525
+                                and that is too large, we choose to encrypt letter pairs as the most efficient.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="container mt-4 h-100 text-align-center">
+                <h1>Interactive Section</h1>
+                <p class="fs-6">RSA is integral to various applications, including securing web traffic (HTTPS), digital
+                    signatures, and email encryption.
+                    Its security relies on the computational difficulty of factoring large numbers, making it robust
+                    against many cryptographic attacks. <br>
+                    Use the tool below to encrypt or decrypt your own messages:
+                </p>
+                <div class="row justify-content-between">
+                    <div class="col-6">
+                        <div class="form-group mt-2">
+                            <h2>Original Message</h2>
+                            <textarea class="form-control mt-2" id="input-text" placeholder="Enter your text here..."
+                                rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-group mt-2">
+                            <h2>Converted Message</h2>
+                            <textarea class="form-control mt-2" id="output-text"
+                                placeholder="Encrypted or Decrypted message will appear here..." rows="3"
+                                readonly></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 mt-2">
+                    <label for="pValue">Prime Number (p)</label>
+                    <input type="number" id="pValue" value="11" min="1"><br>
+                    
+                    <label class="mt-2" for="qValue">Prime Number (q)</label>
+                    <input type="number" id="qValue" value="17" min="1"><br>
+                    
+                    <label class="mt-2" for="eValue">Public Key (e)</label>
+                    <input type="number" id="eValue" value="3" min="1"><br>
+
+                    <button type="button" class="btn btn-success mt-2" onclick="encrypt()">Encrypt</button>
+                    <button type="button" class="btn btn-danger mt-2" onclick="decrypt()">Decrypt</button>
+                    <button type="button" class="btn btn-secondary mt-2" onclick="reset()">Reset</button>
+                </div>
+            </div>
+
+            <div class="container mt-5 mb-4 h-100 text-align-center">
+                <h1>Fun Facts or Trivia</h1>
+                <p class="fs-6">Did You Know?</p>
+                <div class="row mt-3 justify-content-between g-4 mx-auto">
+                    <div class="card p-0" style="width: 24rem;">
+                        <img src="../vendor/img/RSA-3.png" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">The RSA Algorithm is the name from the first letter of their founders'
+                                last name:<br>
+                                Ron <strong>R</strong>ivest, Adi <strong>S</strong>hamir, and Leonard
+                                <strong>A</strong>dleman
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card p-0" style="width: 24rem;">
+                        <img src="../vendor/img/pat.jpg" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">RSA was patented in 1983 but has been free to use for everyone since
+                                the patent expired in 2000. <br> Interesting huh?</p>
+                        </div>
+                    </div>
+                    <div class="card p-0" style="width: 24rem;">
+                        <img src="../vendor/img/Banner-1.jpg" class="card-img-top" alt="..." style="height: 210px;">
+                        <div class="card-body">
+                            <p class="card-text">The security of RSA depends on the difficulty of factoring the product
+                                of two large prime numbers,
+                                a problem that remains unsolved for large primes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="container-fluid py-5" style="background-color: rgba(245,245,247,255);">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md">
+                    Group 7
+                    <small class="d-block mb-3 mt-2 text-muted">&copy; 2024-2124</small>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>Menu</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="nav-link text-muted ft-hover transition" href="../index.html">Home</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="Caesar.html">Caesar Cipher</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="RSA.html">RSA</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>Resources</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="nav-link text-muted ft-hover transition"
+                                href="https://youtu.be/z6lmET3Vr3U?feature=shared">Resource #1</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition"
+                                href="https://www.youtube.com/watch?v=8S2FWDmpRcA">Resource #2</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="https://www.wikipedia.org/">Another
+                                resource</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="https://www.google.com/">Final
+                                resource</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>Built by</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="text-muted text-decoration-none" href="#">Group 7</a></li>
+                        <li><a class="text-muted text-decoration-none" href="#">using HTML + Bootstrap + JS</a></li>
+                        <li><a class="text-muted text-decoration-none" href="#">within just 1 week.</a></li>
+                        <li><a class="text-muted text-decoration-none" href="#">Pretty cool huh?</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md">
+                    <h5>About</h5>
+                    <ul class="list-unstyled text-small">
+                        <li><a class="nav-link text-muted ft-hover transition"
+                                href="https://maps.app.goo.gl/S5ZHKQn5aa9r1YXP6">Location</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="Privacy.html">Privacy</a></li>
+                        <li><a class="nav-link text-muted ft-hover transition" href="Terms.html">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="../vendor/js/RSA.js"></script>
+    <script src="../vendor/js/bootstrap.bundle.js"></script>
+</body>
+
+</html>
